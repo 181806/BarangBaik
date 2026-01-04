@@ -79,11 +79,11 @@
           <li class="nav-item"><a class="nav-link {{ Request::is('about') ? 'active' : '' }}"
               href="{{ url('/about') }}">Tentang
               Kami</a></li>
-          <li class="nav-item"><a class="nav-link {{ Request::is('bencana') ? 'active' : '' }}"
-              href="{{ url('/bencana') }}">Bencana</a></li>
-          <li class="nav-item"><a class="nav-link {{ Request::is('produk') ? 'active' : '' }}"
-              href="{{ url('/produk') }}">Needs</a></li>
           @auth
+            <li class="nav-item"><a class="nav-link {{ Request::is('bencana') ? 'active' : '' }}"
+                href="{{ url('/bencana') }}">Bencana</a></li>
+            <li class="nav-item"><a class="nav-link {{ Request::is('produk') ? 'active' : '' }}"
+                href="{{ url('/produk') }}">Needs</a></li>
             <li class="nav-item"><a class="nav-link {{ Request::is('donasi/history') ? 'active' : '' }}"
                 href="{{ route('donasi.history') }}">Donasi Saya</a></li>
             @if(Auth::user()->role === 'admin')
@@ -108,6 +108,7 @@
         <div class="d-flex align-items-center gap-3">
           @guest
             <a href="{{ route('login') }}" class="nav-link px-2">Masuk</a>
+            <a href="{{ route('register') }}" class="nav-link px-2">Daftar</a>
             <a href="{{ url('/donasi') }}" class="btn btn-success rounded-pill px-4">Donasi Sekarang</a>
           @else
             <div class="dropdown">
